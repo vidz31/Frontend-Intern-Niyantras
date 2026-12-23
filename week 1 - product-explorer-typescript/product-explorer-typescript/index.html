@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>product-explorer</title>
+  </head>
+  <body>
+    <div id="container">
+
+      <header class="header">
+        <h2>Welcome to the Product Explorer</h2>
+        <p>Explore a wide range of products and discover new favorites!</p>
+      </header>
+
+      <p id="loadMessage" hidden>Loading products...</p>
+
+      <p id="errorMessage" hidden></p>
+
+      <section class="stats">
+        <div class="stats-card">
+          <h2>Total Products</h2>
+          <p id="total-products">0</p>
+        </div>
+        <div class="stats-card">
+          <h2>Shown Products</h2>
+          <p id="shownProduct">0</p>
+        </div>
+      </section>
+
+      <section class="filterSection">
+        <div class="filter-group">
+          <label for="searchInput">Search:</label>
+          <input type="text" id="searchInput" placeholder="Search products..." />
+        </div>
+
+        <div class="filter-group">
+          <label for="categoryFilter">Category:</label>
+          <select id="categoryFilter">
+            <option value="all">All</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortFilter">Sort By:</label>
+          <select id="sortFilter">
+            <option value="default">Default</option>
+          </select>
+        </div>
+      </section>
+
+
+      <section class="productsList" id="productList">
+        <h2>Products</h2>
+        <div id="productsContainer" class="products-container">
+
+        </div>
+      </section>
+
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

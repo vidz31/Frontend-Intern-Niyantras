@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1: Plain Javascript Task - Product Explorer </title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header section of the page -->
+        <header>
+            <h1>Products Page</h1>
+            <p>Sort, filter and search products</p>
+        </header>
+
+        <!-- API loading the error messaging -->
+        <p id="loadingMessage" hidden>
+            Loading Products....
+        </p>
+
+        <p id="errorMessage" hidden>
+
+        </p>
+
+        <!-- Overall product data how many products are present and how many products are shown-->
+        <section class="stats">
+            <div class="stats-card">
+                <h2>Total Products</h2>
+                <p id="totalProducts">0</p>
+            </div>
+            <div class="stats-card">
+                <h2>Shown Products</h2>
+                <p id="shownProducts">0</p>
+            </div>
+        </section>
+
+        <!-- Search and filter options -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="searchInput">Search:</label>
+                <input type="text" id="searchInput" placeholder="Search by name of product..">
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Category</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter">Sort By:</label>
+                <select id="sortFilter">
+                    <option value="default">Default</option>
+                    <option value="price_low_to_high">Price: Low to High</option>
+                    <option value="price_high_to_low">Price: High to Low</option>
+                    <option value="name_a_to_z">Name: A to Z</option>
+                    <option value="name_z_to_a">Name: Z to A</option>
+                </select>
+            </div>
+        </section>
+
+
+        <!-- Section to list all the products -->
+        <section class="product_list">
+            <h2>Product List</h2>
+            <div id="productList" class="productGrid">
+                <!-- products are added using the javascript -->
+            </div>
+        </section>
+    </div>
+</body>
+</html> 

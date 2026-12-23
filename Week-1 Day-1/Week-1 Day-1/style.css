@@ -1,0 +1,141 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main body of the Page */
+.container{
+    max-width: 1200px;
+    padding: 30px 20px;
+    margin: 0 auto;
+}
+
+/* header part of the products page */
+header{
+    margin-bottom: 20px;
+}
+
+header h1{
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p{
+    font-size: 15px;
+    color: dimgrey;
+}
+
+/*stats regarding the total products and currently shown products*/
+
+.stats{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stats-card{
+    padding: 20px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+}
+
+.stats-card h3{
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.stats-card p{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Filters Section */
+
+.filters{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.filter-group{
+    display: flex;
+    flex-direction: column;
+    gap:5px;
+}
+
+.filter-group label{
+    font-size: 12px;
+    font-weight: bold;
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+/* Product section */
+
+.product_list {
+    margin-bottom: 20px;
+}
+
+.product_list h2 {
+    margin-bottom: 15px;
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+} 
+
+/* Individual Product */
+.product_card{
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    transition: transform 0.2s; 
+}
+
+.product_card:hover{
+    transform: translateY(-4px);
+}
+
+.product_card h3{
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.category{
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.price{
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Loading message and error message styling */
+#loadingMessage {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.438);
+}
+
+#errorMessage {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.438);
+}
