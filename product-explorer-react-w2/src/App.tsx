@@ -7,22 +7,32 @@ import useLocalStorage from './hooks/useLocalStorage'
 import ProductFilters from './components/ProductFilters'
 import { useEffect, useState } from 'react'
 import { fetchAPI } from './api'
+import { useFavourites } from './context/FavouritesContext'
+
+type ActiveView = "all" | "favourites";
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [sort, setSort] = useState<sortOptions | ""> ("");
-
-  //Using our custom hook for search
-  const [search, setSearch] = useLocalStorage<string>("product-search", "");
+  const [search, setSearch] = useState<string>("");
+  // const [sort, setSort] = useState<sortOptions | ""> ("");
 
   // Using our custom hook for category
   const [category, setCategory] = useLocalStorage<string>("product-category","all");
 
+  //Uing our custom hook for sort
+  const [sort, setSort] = useLocalStorage<sortOptions | ""> ("product-sort", "");
+
   //Prop content for the Header the title and description  
   const title:string = "Welcome to the Product Explorer";
   const description: string = "Explore a wide range of products and discover new favorites!";
+
+  //Favourite from Context
+  const {favouriteIds} = useFavourites();
+
+  //Current View
+  const [activeView, setActiveView] = useState<ActiveView>("all");
 
   //Api url
   const API_URL = 'https://dummyjson.com/products';
@@ -76,21 +86,41 @@ function App() {
     });
   }
 
-  //display application
+  //Choosing which products to display faourite or all
+  const displayProducts = activeView === "favourites" 
+                          ? filteredProducts.filter((product)=>favouriteIds.includes(product.id))
+                          : filteredProducts;
 
+  //Total products in the currently selected array
+  const totalProduct = activeView === "favourites" ? products.filter((product)=>favouriteIds.includes(product.id)).length : products.length;
+  
+  //Shown products after search and filter
+  const shownProduct = displayProducts.length;
+
+  //display application
   return (
     <main className='container'>
       <Header title={title} description={description}/>
+
       {loading && (<p role="status"> Loading products...</p>)}
       {error && (<p role="alert">API Error: {error} </p>)}
 
       {!loading && (
         <>
-          <Stats totalProduct={products.length} shownProduct={filteredProducts.length}/>
+          <div className='view-buttons'>
+            <button type='button' className={activeView === "all" ? "active" : ""} onClick={()=>setActiveView("all")}>
+              All Products
+            </button>
+            <button type='button' className={activeView === "favourites" ? "active" : ""} onClick={()=>setActiveView("favourites")}>
+              Favourites ({favouriteIds.length})
+            </button>
+          </div>
+
+          <Stats totalProduct={totalProduct} shownProduct={shownProduct}/>
 
           <ProductFilters search={search} category={category} sort={sort} categories={categories} onSearchChange={setSearch} onCategoryChange={setCategory} onSortFilterChange={setSort}/>
 
-          <ProductList products={filteredProducts}/>
+          <ProductList products={displayProducts}/>
 
         </>
       )}

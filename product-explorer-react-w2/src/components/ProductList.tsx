@@ -17,7 +17,11 @@ function ProductList({products}: ProductListProps) {
 
         <div className="products-container">
             {products.map((product)=>(
-              <ProductCard key={product.id} title={product.title} category={product.category} price={product.price}/>
+              <ProductCard key={product.id} 
+                    id={product.id} title={product.title} category={product.category} 
+                    price={product.price} description={product.description} 
+                    discountPercentage={product.discountPercentage} rating={product.rating} 
+                    stock={product.stock} thumbnail={product.thumbnail} brand={product.brand}/>
             ))}
         </div>
 

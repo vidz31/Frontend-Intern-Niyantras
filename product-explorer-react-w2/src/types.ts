@@ -3,11 +3,18 @@ export interface Product {
     title: string;
     category: string;
     price: number;
+    description: string;
+    discountPercentage: number;
+    rating: number;
+    stock:number;
+    brand: string;
+    images: string[];
+    thumbnail: string;
 }
 
 export type sortOptions = "price_asc" | "price_desc" | "title_asc" | "title_desc";
 
-export type productCard = Pick<Product, "title" | "category"| "price">;
+export type productCard = Pick<Product, "id" | "title" | "category"| "price" | "description" | "discountPercentage" | "rating" | "stock" | "brand" | "thumbnail">;
 
 export interface productApiResponse {
     products: Product[];
@@ -54,4 +61,9 @@ export interface ProductListFilterSortSearchProps {
     onCategoryChange: (value: string) => void
     sort: sortOptions | "";
     onSortFilterChange: (value: sortOptions | "") => void 
+}
+
+export interface FavouritesContextType {
+    favouriteIds: number[];
+    toggleFavourite: (id: number) => void
 }
