@@ -20,12 +20,14 @@ function App() {
   // Using our custom hook for category
   const [category, setCategory] = useLocalStorage<string>("product-category","all");
 
-  
+  //Prop content for the Header the title and description  
   const title:string = "Welcome to the Product Explorer";
   const description: string = "Explore a wide range of products and discover new favorites!";
 
+  //Api url
   const API_URL = 'https://dummyjson.com/products';
 
+  //Used to fetch the api data and the sets the loading and error messages based on the state
   useEffect(()=>{
     const loadProducts = async () => {
       try{
@@ -45,8 +47,9 @@ function App() {
         setLoading(false);
       }
     };
+
     loadProducts();
-  },[]);
+  },[]); //Empty indicates that this useEffect hook runs once after the component initially
 
   //extracting unique categories
   const categories: string[] = [...new Set(products.map((product)=> product.category))];

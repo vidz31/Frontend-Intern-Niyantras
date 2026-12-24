@@ -111,24 +111,17 @@ const applyFilters = ():void => {
     const sortedProducts: Product[] = [...filteredProducts];
 
     //Sorting based on options selected
-
-    if(selectSort === "price_asc")
+    switch(selectSort)
     {
-      sortedProducts.sort((a,b)=> a.price - b.price);
+      case "price_asc" : sortedProducts.sort((a,b)=> a.price - b.price); 
+      break;
+      case "price_desc" : sortedProducts.sort((a,b)=> b.price - a.price); 
+      break;
+      case "title_asc" : sortedProducts.sort((a,b)=> a.title.localeCompare(b.title)); 
+      break;
+      case "title_desc" : sortedProducts.sort((a,b)=> b.title.localeCompare(a.title)); 
+      break;
     }
-    else if(selectSort === "price_desc")
-    {
-      sortedProducts.sort((a,b)=> b.price - a.price);
-    }
-    else if(selectSort === "title_asc")
-    {
-      sortedProducts.sort((a,b)=> a.title.localeCompare(b.title));
-    }
-    else if(selectSort === "title_desc")
-    {
-      sortedProducts.sort((a,b)=> b.title.localeCompare(a.title));
-    }  
-
 
     displayProduct(sortedProducts);
 }
