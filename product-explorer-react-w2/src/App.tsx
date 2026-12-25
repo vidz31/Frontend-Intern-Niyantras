@@ -107,14 +107,20 @@ function App() {
 
       {!loading && (
         <>
-          <div className='view-buttons'>
-            <button type='button' className={activeView === "all" ? "active" : ""} onClick={()=>setActiveView("all")}>
+          <div className="flex flex-col sm:flex-row gap-3 my-5 sm:justify-end">
+            <button
+              type="button" className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors ${activeView === "all" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-800 hover:bg-slate-50"}`}
+              onClick={() => setActiveView("all")}>
               All Products
             </button>
-            <button type='button' className={activeView === "favourites" ? "active" : ""} onClick={()=>setActiveView("favourites")}>
+
+            <button
+              type="button"
+              className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors ${activeView === "favourites" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-800 hover:bg-slate-50" }`} onClick={() => setActiveView("favourites")}>
               Favourites ({favouriteIds.length})
             </button>
           </div>
+
 
           <Stats totalProduct={totalProduct} shownProduct={shownProduct}/>
 

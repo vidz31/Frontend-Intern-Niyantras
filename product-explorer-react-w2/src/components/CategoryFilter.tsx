@@ -2,9 +2,9 @@ import type { CategoryFilterProps } from "../types"
 
 function CategoryFilter({category, categories, onCategoryChange}:CategoryFilterProps) {
   return (
-    <div className="filter-group">
-        <label htmlFor="categoryFilter">Category:</label>
-        <select value={category} id="categoryFilter" onChange={(e)=>{onCategoryChange(e.target.value)}}>
+    <div className="flex flex-col gap-[7px]">
+        <label htmlFor="categoryFilter" className="text-sm font-bold">Category:</label>
+        <select className="p-[10px] border text-dark rounded-[5px]" value={category} id="categoryFilter" onChange={(e)=>{onCategoryChange(e.target.value)}}>
             <option value="all">All</option>
             {categories.map((item)=>(
                 <option key={item} value={item}>{item}</option>

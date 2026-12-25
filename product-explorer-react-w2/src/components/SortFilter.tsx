@@ -21,10 +21,10 @@ function SortFilter({sort,onSortFilterChange}: SortFilterProps) {
     ]
 
   return (
-    <div className="filter-group">
-        <label htmlFor="sortFilter">Sort By:</label>
+    <div className="flex flex-col gap-[7px]">
+        <label htmlFor="sortFilter" className="text-sm font-bold">Sort By:</label>
 
-        <select id="sortFilter" value={sort} onChange={(e)=> onSortFilterChange(e.target.value)}>
+        <select id="sortFilter" className="p-[10px] border text-dark rounded-[5px]" value={sort} onChange={(e)=> onSortFilterChange(e.target.value as sortOptions)}>
             <option value="default">Default</option>
             {sortOption.map((option)=>(
                 <option key={option.value} value={option.value}>{option.label}</option>

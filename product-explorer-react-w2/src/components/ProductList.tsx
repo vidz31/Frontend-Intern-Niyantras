@@ -15,7 +15,7 @@ function ProductList({products}: ProductListProps) {
       <section className="productList">
         <h2>Products:</h2>
 
-        <div className="products-container">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-5">
             {products.map((product)=>(
               <ProductCard key={product.id} 
                     id={product.id} title={product.title} category={product.category} 
