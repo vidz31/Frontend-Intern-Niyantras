@@ -8,6 +8,8 @@ import ProductFilters from './components/ProductFilters'
 import { useEffect, useState } from 'react'
 import { fetchAPI } from './api'
 import { useFavourites } from './context/FavouritesContext'
+import { Route, Routes } from 'react-router-dom'
+import ProductDetailModal from './components/ProductDetailModal'
 
 type ActiveView = "all" | "favourites";
 
@@ -16,7 +18,6 @@ function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState<string>("");
-  // const [sort, setSort] = useState<sortOptions | ""> ("");
 
   // Using our custom hook for category
   const [category, setCategory] = useLocalStorage<string>("product-category","all");
@@ -143,14 +144,25 @@ function App() {
                     categories={categories} 
                     onSearchChange={setSearch} 
                     onCategoryChange={setCategory} 
-                    onSortFilterChange={setSort}/>
+                    onSortFilterChange={setSort}
+                    onClearFilter= {()=>{
+                      setSearch("");
+                      setCategory("all");
+                      setSort("");
+                    }}/>
 
           <p className="text-sm text-light my-4" role='status'>
             Showing {shownProduct} of {totalProduct} products. 
             {activeView === "favourites" && "Current view: Favourites"}
           </p>
-
+            
           <ProductList products={displayProducts}/>
+
+          <Routes>
+            <Route path="/products/:productId" 
+                   element={<ProductDetailModal products={products} loading={loading} />} />
+          </Routes>
+
 
         </>
       )}

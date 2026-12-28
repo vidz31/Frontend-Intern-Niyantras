@@ -22,8 +22,7 @@ function ProductList({products}: ProductListProps) {
               <ProductCard
                     id={product.id} title={product.title} category={product.category} 
                     price={product.price} description={product.description} 
-                    discountPercentage={product.discountPercentage} rating={product.rating} 
-                    stock={product.stock} thumbnail={product.thumbnail} brand={product.brand}/>
+                    thumbnail={product.thumbnail}/>
               </li>
             ))}
         </ul>

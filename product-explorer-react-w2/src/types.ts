@@ -1,5 +1,5 @@
 export interface Product {
-    readonly id: number;
+    id: number;
     title: string;
     category: string;
     price: number;
@@ -14,7 +14,11 @@ export interface Product {
 
 export type sortOptions = "price_asc" | "price_desc" | "title_asc" | "title_desc";
 
-export type productCard = Pick<Product, "id" | "title" | "category"| "price" | "description" | "discountPercentage" | "rating" | "stock" | "brand" | "thumbnail">;
+export type productCard = Pick<Product, "id" | "title" | "category"| "price" | "description" | "thumbnail">;
+
+export interface productDetailModalProps {
+    products: Product[];
+}
 
 export interface productApiResponse {
     products: Product[];
@@ -53,6 +57,10 @@ export interface SortFilterProps {
     onSortFilterChange: (value: sortOptions | "") => void
 }
 
+export interface ClearFilterProps {
+    onClearFilter: () => void;
+}
+
 export interface ProductListFilterSortSearchProps {
     search: string;
     onSearchChange: (value: string) => void
@@ -61,6 +69,7 @@ export interface ProductListFilterSortSearchProps {
     onCategoryChange: (value: string) => void
     sort: sortOptions | "";
     onSortFilterChange: (value: sortOptions | "") => void 
+    onClearFilter: () => void;
 }
 
 export interface FavouritesContextType {
