@@ -5,8 +5,9 @@ function ProductList({products}: ProductListProps) {
   if(products.length == 0)
   {
     return (
-      <section className="empty-message">
-        <h4>No Product Found !</h4>
+      <section aria-label="No products available" className="text-center bg-white rounded-xl border border-slate-200 p-8">
+        <h4 className="text-xl font-semibold text-dark">No Product Found !</h4>
+        <p className="text-sm text-light mt-2">Try Changing your search or filters.</p>
       </section>
     )
   }
@@ -15,15 +16,17 @@ function ProductList({products}: ProductListProps) {
       <section className="productList">
         <h2>Products:</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-5">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch list-none p-0">
             {products.map((product)=>(
-              <ProductCard key={product.id} 
+              <li key={product.id} className="h-full min-w-0">
+              <ProductCard
                     id={product.id} title={product.title} category={product.category} 
                     price={product.price} description={product.description} 
                     discountPercentage={product.discountPercentage} rating={product.rating} 
                     stock={product.stock} thumbnail={product.thumbnail} brand={product.brand}/>
+              </li>
             ))}
-        </div>
+        </ul>
 
       </section>
     </>

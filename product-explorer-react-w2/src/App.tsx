@@ -92,7 +92,9 @@ function App() {
                           : filteredProducts;
 
   //Total products in the currently selected array
-  const totalProduct = activeView === "favourites" ? products.filter((product)=>favouriteIds.includes(product.id)).length : products.length;
+  const totalProduct = activeView === "favourites" 
+                        ? products.filter((product)=>favouriteIds.includes(product.id)).length 
+                        : products.length;
   
   //Shown products after search and filter
   const shownProduct = displayProducts.length;
@@ -107,16 +109,26 @@ function App() {
 
       {!loading && (
         <>
-          <div className="flex flex-col sm:flex-row gap-3 my-5 sm:justify-end">
+          <div aria-label='Choose a product view' className="flex flex-col sm:flex-row gap-3 my-3 sm:justify-end">
             <button
-              type="button" className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors ${activeView === "all" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-800 hover:bg-slate-50"}`}
+              type="button" 
+              className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors 
+                ${activeView === "all" 
+                  ? "bg-slate-900 text-white border-slate-900" 
+                  : "bg-white text-slate-800 hover:bg-slate-50"}`}
+              aria-pressed={activeView === "all"}
               onClick={() => setActiveView("all")}>
               All Products
             </button>
 
             <button
               type="button"
-              className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors ${activeView === "favourites" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-800 hover:bg-slate-50" }`} onClick={() => setActiveView("favourites")}>
+              className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors 
+                ${activeView === "favourites" 
+                ? "bg-slate-900 text-white border-slate-900" 
+                : "bg-white text-slate-800 hover:bg-slate-50" }`} 
+                aria-pressed = {activeView === "favourites"}
+                onClick={() => setActiveView("favourites")}>
               Favourites ({favouriteIds.length})
             </button>
           </div>
@@ -124,7 +136,19 @@ function App() {
 
           <Stats totalProduct={totalProduct} shownProduct={shownProduct}/>
 
-          <ProductFilters search={search} category={category} sort={sort} categories={categories} onSearchChange={setSearch} onCategoryChange={setCategory} onSortFilterChange={setSort}/>
+          <ProductFilters 
+                    search={search} 
+                    category={category} 
+                    sort={sort} 
+                    categories={categories} 
+                    onSearchChange={setSearch} 
+                    onCategoryChange={setCategory} 
+                    onSortFilterChange={setSort}/>
+
+          <p className="text-sm text-light my-4" role='status'>
+            Showing {shownProduct} of {totalProduct} products. 
+            {activeView === "favourites" && "Current view: Favourites"}
+          </p>
 
           <ProductList products={displayProducts}/>
 

@@ -1,6 +1,7 @@
-import { createContext,useContext,useState, useCallback, useMemo} from "react"
+import { createContext,useContext, useCallback, useMemo} from "react"
 import type { ReactNode } from "react"
-import  type {FavouritesContextType} from "../types"
+import  type { FavouritesContextType } from "../types"
+import useLocalStorage from "../hooks/useLocalStorage";
 
 const FavouritesContext = createContext<FavouritesContextType | undefined>(undefined);
 
@@ -9,7 +10,7 @@ interface FavouritesProviderProps {
 }
 
 export const FavouritesProvider = ({children}: FavouritesProviderProps) =>{
-    const [favouriteIds, setFavouriteIds] = useState<number[]>([]);
+    const [favouriteIds, setFavouriteIds] = useLocalStorage<number[]>("favourite-product",[]);
 
     const toggleFavourite = useCallback((id:number)=>{
         setFavouriteIds((previousIds)=>{
