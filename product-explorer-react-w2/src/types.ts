@@ -83,4 +83,12 @@ export interface ProductListFilterSortSearchProps {
 export interface FavouritesContextType {
   favouriteIds: number[];
   toggleFavourite: (id: number) => void;
+  recentlyViewed: number[];
+  addRecentlyViewed: (id: number) => void;
+  undoLastViewed: () => void;
+}
+
+export interface RecentlyViewedProps {
+  products: Product[];
+  onUndo: () => void;
 }

@@ -18,9 +18,15 @@ export default function ProductDetailModal({
     };
   }, []);
 
-  const { favouriteIds, toggleFavourite } = useFavourites();
+  const { favouriteIds, toggleFavourite, addRecentlyViewed } = useFavourites();
 
   const product = products.find((item) => item.title === String(productTitle));
+
+  useEffect(() => {
+    if (product) {
+      addRecentlyViewed(product.id);
+    }
+  }, [product?.id, addRecentlyViewed]);
 
   if (!product) {
     return (

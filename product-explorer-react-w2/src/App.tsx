@@ -10,8 +10,9 @@ import { fetchAPI } from "./api";
 import { useFavourites } from "./context/FavouritesContext";
 import { Route, Routes } from "react-router-dom";
 import ProductDetailModal from "./components/ProductDetailModal";
+import RecentlyViewedView from "./components/RecentlyViewedView";
 
-type ActiveView = "all" | "favourites";
+type ActiveView = "all" | "favourites" | "recently-viewed";
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -34,7 +35,7 @@ function App() {
     "Explore a wide range of products and discover new favorites!";
 
   //Favourite from Context
-  const { favouriteIds } = useFavourites();
+  const { favouriteIds, recentlyViewed, undoLastViewed } = useFavourites();
 
   //Current View
   const [activeView, setActiveView] = useState<ActiveView>("all");
@@ -104,17 +105,35 @@ function App() {
     });
   }
 
+  //Get the recently viewed products
+  const recentlyViewedProducts = recentlyViewed
+    .map((id) => products.find((product) => product.id === id))
+    .filter((product): product is Product => product !== undefined);
+
+  const filteredRecentlyViewed = recentlyViewedProducts.filter((product) => {
+    const matchSearch = product.title
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
+    const matchCategory = category === "all" || category === product.category;
+
+    return matchSearch && matchCategory;
+  });
+
   //Choosing which products to display faourite or all
   const displayProducts =
     activeView === "favourites"
       ? filteredProducts.filter((product) => favouriteIds.includes(product.id))
-      : filteredProducts;
+      : activeView === "recently-viewed"
+        ? filteredRecentlyViewed
+        : filteredProducts;
 
   //Total products in the currently selected array
   const totalProduct =
     activeView === "favourites"
       ? products.filter((product) => favouriteIds.includes(product.id)).length
-      : products.length;
+      : activeView === "recently-viewed"
+        ? recentlyViewed.length
+        : products.length;
 
   //Shown products after search and filter
   const shownProduct = displayProducts.length;
@@ -160,6 +179,20 @@ function App() {
             >
               Favourites ({favouriteIds.length})
             </button>
+
+            <button
+              type="button"
+              className={`w-full sm:w-auto px-5 sm:px-7 py-2.5 border border-slate-300 text-sm font-semibold rounded-[5px] cursor-pointer transition-colors 
+                ${
+                  activeView === "recently-viewed"
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white text-slate-800 hover:bg-slate-50"
+                }`}
+              aria-pressed={activeView === "recently-viewed"}
+              onClick={() => setActiveView("recently-viewed")}
+            >
+              Recently Viewed ({recentlyViewed.length})
+            </button>
           </div>
 
           <Stats totalProduct={totalProduct} shownProduct={shownProduct} />
@@ -184,7 +217,14 @@ function App() {
             {activeView === "favourites" && "Current view: Favourites"}
           </p>
 
-          <ProductList products={displayProducts} />
+          {activeView === "recently-viewed" ? (
+            <RecentlyViewedView
+              products={displayProducts}
+              onUndo={undoLastViewed}
+            />
+          ) : (
+            <ProductList products={displayProducts} />
+          )}
 
           <Routes>
             <Route
