@@ -7,7 +7,7 @@ function Stats({ totalProduct, shownProduct }: StatsProp) {
         <p className="text-sm font-medium text-gray-500">Total Products</p>
         <h2 className="text-3xl font-bold text-gray-900" id="total-products">
           {totalProduct}
-        </h2>         
+        </h2>
       </div>
 
       <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm text-center flex flex-col items-center justify-center gap-1">

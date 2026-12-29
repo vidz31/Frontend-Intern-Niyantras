@@ -1,78 +1,86 @@
 export interface Product {
-    id: number;
-    title: string;
-    category: string;
-    price: number;
-    description: string;
-    discountPercentage: number;
-    rating: number;
-    stock:number;
-    brand: string;
-    images: string[];
-    thumbnail: string;
+  id: number;
+  title: string;
+  category: string;
+  price: number;
+  description: string;
+  discountPercentage: number;
+  rating: number;
+  stock: number;
+  brand: string;
+  images: string[];
+  thumbnail: string;
 }
 
-export type sortOptions = "price_asc" | "price_desc" | "title_asc" | "title_desc";
+export type sortOptions =
+  | "price_asc"
+  | "price_desc"
+  | "title_asc"
+  | "title_desc";
 
-export type productCard = Pick<Product, "id" | "title" | "category"| "price" | "description" | "thumbnail">;
+export type productCard = Pick<
+  Product,
+  "id" | "title" | "category" | "price" | "description" | "thumbnail"
+>;
 
 export interface productDetailModalProps {
-    products: Product[];
+  products: Product[];
+  loading: boolean;
 }
 
 export interface productApiResponse {
-    products: Product[];
-    total: number;
-    skip: number;
-    limit: number;
+  products: Product[];
+  total: number;
+  skip: number;
+  limit: number;
 }
 
 export interface HeaderProps {
-    title: string;
-    description: string;
+  title: string;
+  description: string;
 }
 
 export interface StatsProp {
-    totalProduct : number;
-    shownProduct : number;
+  totalProduct: number;
+  shownProduct: number;
 }
 
 export interface ProductListProps {
-    products: Product[];
+  products: Product[];
 }
 
 export interface SearchBarProps {
-    search: string;
-    onSearchChange: (value: string) => void
+  search: string;
+  onSearchChange: (value: string) => void;
 }
 
 export interface CategoryFilterProps {
-    category: string;
-    categories: string[];
-    onCategoryChange: (value: string) => void
+  category: string;
+  categories: string[];
+  onCategoryChange: (value: string) => void;
 }
 
 export interface SortFilterProps {
-    sort: sortOptions | "";
-    onSortFilterChange: (value: sortOptions | "") => void
+  sort: sortOptions | "";
+  onSortFilterChange: (value: sortOptions | "") => void;
 }
 
 export interface ClearFilterProps {
-    onClearFilter: () => void;
+  onClearFilter: () => void;
 }
 
 export interface ProductListFilterSortSearchProps {
-    search: string;
-    onSearchChange: (value: string) => void
-    category: string;
-    categories: string[];
-    onCategoryChange: (value: string) => void
-    sort: sortOptions | "";
-    onSortFilterChange: (value: sortOptions | "") => void 
-    onClearFilter: () => void;
+  search: string;
+  onSearchChange: (value: string) => void;
+  category: string;
+  categories: string[];
+  onCategoryChange: (value: string) => void;
+  sort: sortOptions | "";
+  onSortFilterChange: (value: sortOptions | "") => void;
+  onClearFilter: () => void;
 }
 
 export interface FavouritesContextType {
-    favouriteIds: number[];
-    toggleFavourite: (id: number) => void
+  favouriteIds: number[];
+  toggleFavourite: (id: number) => void;
 }

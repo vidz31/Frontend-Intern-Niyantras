@@ -27,7 +27,6 @@ body {
   color: #333;
 }
 
-
 /* Loading and error */
 
 #loadMessage {
@@ -43,52 +42,9 @@ body {
   margin: 20px 0;
 }
 
-
-/* Stats */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.stats-card {
-  background: white;
-  padding: 20px;
-  text-align: center;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-
-.stats-card h2 {
-  font-size: 16px;
-  color: #666;
-}
-
-.stats-card p {
-  font-size: 28px;
-  font-weight: bold;
-}
-
-
-/* Search and filter */
-
-.filterSection {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 15px;
-  background: white;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  margin-bottom: 25px;
-}
-
 /* Responsive design */
 
 @media (max-width: 768px) {
-
   .container {
     width: 95%;
   }
@@ -100,11 +56,9 @@ body {
   .products-container {
     grid-template-columns: repeat(2, 1fr);
   }
-
 }
 
 @media (max-width: 480px) {
-
   .stats {
     grid-template-columns: 1fr;
   }
@@ -112,5 +66,4 @@ body {
   .products-container {
     grid-template-columns: 1fr;
   }
-
 }
