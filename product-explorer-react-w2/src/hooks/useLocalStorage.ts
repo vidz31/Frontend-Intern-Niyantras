@@ -24,3 +24,5 @@ const useLocalStorage = <T>(
 };
 
 export default useLocalStorage;
+
+//Custom hook for saving and retrieving data from the local storage; Its reused for filtering categories, sorting options, favourites ande recently viewed products.
