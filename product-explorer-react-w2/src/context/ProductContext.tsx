@@ -1,18 +1,19 @@
-import { createContext, useContext, useCallback, useMemo } from "react";
+import { createContext, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
-import type { FavouritesContextType } from "../types";
+import type { ProductContextType } from "../types";
 import useLocalStorage from "../hooks/useLocalStorage";
 
-const FavouritesContext = createContext<FavouritesContextType | undefined>(
+export const ProductContext = createContext<ProductContextType | undefined>(
   undefined,
 );
 
-interface FavouritesProviderProps {
+interface ProductProviderProps {
   children: ReactNode;
 }
 
-//Favourite state variables using the custom hook useLocalStorage
-export const FavouritesProvider = ({ children }: FavouritesProviderProps) => {
+//Provider component
+export const ProductProvider = ({ children }: ProductProviderProps) => {
+  //Favourite product state using the custom hook useLocalStorage
   const [favouriteIds, setFavouriteIds] = useLocalStorage<number[]>(
     "favourite-product",
     [],
@@ -38,13 +39,17 @@ export const FavouritesProvider = ({ children }: FavouritesProviderProps) => {
     [setFavouriteIds],
   );
 
-  //Add product to recently viewed
+  // Add product to recently viewed
   const addRecentlyViewed = useCallback(
     (id: number) => {
-      setRecentlyViewed((previousIds) => [
-        id,
-        ...previousIds.filter((productId) => productId !== id),
-      ]);
+      setRecentlyViewed((previousIds) => {
+        const updatedList = [
+          id,
+          ...previousIds.filter((productId) => productId !== id),
+        ];
+
+        return updatedList.slice(0, 10);
+      });
     },
     [setRecentlyViewed],
   );
@@ -74,20 +79,10 @@ export const FavouritesProvider = ({ children }: FavouritesProviderProps) => {
 
   return (
     // Makes the shared Context state available to all child components of the application
-    <FavouritesContext.Provider value={contextValue}>
+    <ProductContext.Provider value={contextValue}>
       {children}
-    </FavouritesContext.Provider>
+    </ProductContext.Provider>
   );
-};
-
-export const useFavourites = () => {
-  const context = useContext(FavouritesContext);
-
-  if (context === undefined) {
-    throw new Error("Error of context undefined");
-  }
-
-  return context;
 };
 
 //useCallback - keeps togglefavourite function reference stable between the renders and remembers the function's reference rather than creating it on every render

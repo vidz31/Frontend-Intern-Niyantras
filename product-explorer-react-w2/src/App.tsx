@@ -2,23 +2,30 @@ import Header from "./components/Header";
 import ProductList from "./components/ProductList";
 import Stats from "./components/Stats";
 import { fakeProducts } from "./data";
-import type { Product, productApiResponse, sortOptions } from "./types";
+import type {
+  Product,
+  productApiResponse,
+  sortOptions,
+  ActiveView,
+} from "./types";
 import useLocalStorage from "./hooks/useLocalStorage";
 import ProductFilters from "./components/ProductFilters";
 import { useEffect, useState } from "react";
 import { fetchAPI } from "./api";
-import { useFavourites } from "./context/FavouritesContext";
 import { Route, Routes } from "react-router-dom";
 import ProductDetailModal from "./components/ProductDetailModal";
 import RecentlyViewedView from "./components/RecentlyViewedView";
-
-type ActiveView = "all" | "favourites" | "recently-viewed";
+import { useProductContext } from "./hooks/useProductContext";
+import Pagination from "./components/Pagination";
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const ITEMS_PER_PAGE = 18;
 
   // Using our custom hook for category
   const [category, setCategory] = useLocalStorage<string>(
@@ -35,13 +42,18 @@ function App() {
     "Explore a wide range of products and discover new favorites!";
 
   //Favourite from Context
-  const { favouriteIds, recentlyViewed, undoLastViewed } = useFavourites();
+  const { favouriteIds, recentlyViewed, undoLastViewed } = useProductContext();
 
   //Current View
   const [activeView, setActiveView] = useState<ActiveView>("all");
 
+  //useEffect to set the page number
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, category, sort, activeView]);
+
   //Api url
-  const API_URL = "https://dummyjson.com/products";
+  const API_URL = "https://dummyjson.com/products?limit=100";
 
   //Converting the USD to Rupees
   const USD_TO_INR = 93;
@@ -138,6 +150,16 @@ function App() {
   //Shown products after search and filter
   const shownProduct = displayProducts.length;
 
+  //Calculate total pages
+  const totalPages = Math.ceil(displayProducts.length / ITEMS_PER_PAGE);
+
+  //Calculating start and end indexed
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+
+  //Getting products for the current page
+  const paginatedProducts = displayProducts.slice(startIndex, endIndex);
+
   //display application
   return (
     <main className="container">
@@ -219,12 +241,18 @@ function App() {
 
           {activeView === "recently-viewed" ? (
             <RecentlyViewedView
-              products={displayProducts}
+              products={paginatedProducts}
               onUndo={undoLastViewed}
             />
           ) : (
-            <ProductList products={displayProducts} />
+            <ProductList products={paginatedProducts} />
           )}
+
+          <Pagination
+            currentPage={currentPage}
+            totalPage={totalPages}
+            onPageChange={setCurrentPage}
+          />
 
           <Routes>
             <Route

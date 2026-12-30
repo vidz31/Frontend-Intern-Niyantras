@@ -20,7 +20,7 @@ function ProductList({ products }: ProductListProps) {
       <section className="productList">
         <h2>Products:</h2>
 
-        <ul className="grid grid-cols-1 w-full sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-5 items-stretch list-none p-0">
+        <ul className="product-grid w-full list-none p-0">
           {products.map((product) => (
             <li key={product.id} className="h-full min-w-0">
               <ProductCard

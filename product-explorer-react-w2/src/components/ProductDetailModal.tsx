@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import type { productDetailModalProps } from "../types";
-import { useFavourites } from "../context/FavouritesContext";
 import { useEffect } from "react";
+import { useProductContext } from "../hooks/useProductContext";
 
 export default function ProductDetailModal({
   products,
@@ -18,7 +18,8 @@ export default function ProductDetailModal({
     };
   }, []);
 
-  const { favouriteIds, toggleFavourite, addRecentlyViewed } = useFavourites();
+  const { favouriteIds, toggleFavourite, addRecentlyViewed } =
+    useProductContext();
 
   const product = products.find((item) => item.title === String(productTitle));
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useFavourites } from "../context/FavouritesContext";
 import type { productCard } from "../types";
+import { useProductContext } from "../hooks/useProductContext";
 
 function ProductCard({
   id,
@@ -10,7 +10,7 @@ function ProductCard({
   description,
   thumbnail,
 }: productCard) {
-  const { favouriteIds, toggleFavourite } = useFavourites();
+  const { favouriteIds, toggleFavourite } = useProductContext();
   const isFavourite = favouriteIds.includes(id);
 
   return (

@@ -80,7 +80,7 @@ export interface ProductListFilterSortSearchProps {
   onClearFilter: () => void;
 }
 
-export interface FavouritesContextType {
+export interface ProductContextType {
   favouriteIds: number[];
   toggleFavourite: (id: number) => void;
   recentlyViewed: number[];
@@ -91,4 +91,12 @@ export interface FavouritesContextType {
 export interface RecentlyViewedProps {
   products: Product[];
   onUndo: () => void;
+}
+
+export type ActiveView = "all" | "favourites" | "recently-viewed";
+
+export interface PaginationProps {
+  currentPage: number;
+  totalPage: number;
+  onPageChange: (page: number) => void;
 }
