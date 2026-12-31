@@ -69,6 +69,11 @@ export interface ClearFilterProps {
   onClearFilter: () => void;
 }
 
+export interface ChangePageSizeProps {
+  itemsPerPage: number;
+  setItemsPerPage: (size: number) => void;
+}
+
 export interface ProductListFilterSortSearchProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -78,6 +83,8 @@ export interface ProductListFilterSortSearchProps {
   sort: sortOptions | "";
   onSortFilterChange: (value: sortOptions | "") => void;
   onClearFilter: () => void;
+  itemsPerPage: number;
+  setItemsPerPage: (size: number) => void;
 }
 
 export interface ProductContextType {

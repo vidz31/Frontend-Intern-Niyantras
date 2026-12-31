@@ -39,7 +39,7 @@ export default function ProductDetailModal({
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="mt-4 underline"
+            className="mt-4 underline cursor-pointer"
           >
             Go back
           </button>

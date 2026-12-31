@@ -25,7 +25,7 @@ function App() {
   const [search, setSearch] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const ITEMS_PER_PAGE = 18;
+  const [itemsPerPage, setItemsPerPage] = useState<number>(18);
 
   // Using our custom hook for category
   const [category, setCategory] = useLocalStorage<string>(
@@ -33,7 +33,7 @@ function App() {
     "all",
   );
 
-  //Uing our custom hook for sort
+  //Using our custom hook for sort
   const [sort, setSort] = useLocalStorage<sortOptions | "">("product-sort", "");
 
   //Prop content for the Header the title and description
@@ -50,7 +50,7 @@ function App() {
   //useEffect to set the page number
   useEffect(() => {
     setCurrentPage(1);
-  }, [search, category, sort, activeView]);
+  }, [search, category, sort, activeView, setItemsPerPage]);
 
   //Api url
   const API_URL = "https://dummyjson.com/products?limit=100";
@@ -82,7 +82,7 @@ function App() {
     };
 
     loadProducts();
-  }, []); //Empty indicates that this useEffect hook runs once after the component initially
+  }, []); //Empty array indicates that this useEffect hook runs once after the component initially mounts
 
   //extracting unique categories
   const categories: string[] = [
@@ -131,7 +131,7 @@ function App() {
     return matchSearch && matchCategory;
   });
 
-  //Choosing which products to display faourite or all
+  //Choosing which products to display favourite or all
   const displayProducts =
     activeView === "favourites"
       ? filteredProducts.filter((product) => favouriteIds.includes(product.id))
@@ -151,11 +151,11 @@ function App() {
   const shownProduct = displayProducts.length;
 
   //Calculate total pages
-  const totalPages = Math.ceil(displayProducts.length / ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(displayProducts.length / itemsPerPage);
 
   //Calculating start and end indexed
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
 
   //Getting products for the current page
   const paginatedProducts = displayProducts.slice(startIndex, endIndex);
@@ -199,7 +199,7 @@ function App() {
               aria-pressed={activeView === "favourites"}
               onClick={() => setActiveView("favourites")}
             >
-              Favourites ({favouriteIds.length})
+              Favourites
             </button>
 
             <button
@@ -213,7 +213,7 @@ function App() {
               aria-pressed={activeView === "recently-viewed"}
               onClick={() => setActiveView("recently-viewed")}
             >
-              Recently Viewed ({recentlyViewed.length})
+              Recently Viewed
             </button>
           </div>
 
@@ -232,6 +232,8 @@ function App() {
               setCategory("all");
               setSort("");
             }}
+            itemsPerPage={itemsPerPage}
+            setItemsPerPage={setItemsPerPage}
           />
 
           <p className="text-sm text-light my-4" role="status">

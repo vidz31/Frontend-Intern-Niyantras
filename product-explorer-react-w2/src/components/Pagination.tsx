@@ -5,8 +5,7 @@ function Pagination({ currentPage, totalPage, onPageChange }: PaginationProps) {
     return null;
   }
 
-  //Show upto 5 page number
-
+  //Show upto 4 page number
   const MAX_VISIBLE_PAGES = 4;
   const getVisiblePages = () => {
     let startPage = Math.max(
