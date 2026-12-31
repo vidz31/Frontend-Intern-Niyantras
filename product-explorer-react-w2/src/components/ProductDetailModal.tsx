@@ -34,8 +34,7 @@ export default function ProductDetailModal({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
         <div className="bg-white p-6 rounded-xl">
           <h2 className="text-xl font-bold">
-            {" "}
-            {loading ? "Loading product..." : "Product not found"}{" "}
+            {loading ? "Loading product..." : "Product not found"}
           </h2>
           <button
             type="button"
