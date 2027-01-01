@@ -53,7 +53,7 @@ function App() {
   }, [search, category, sort, activeView, setItemsPerPage]);
 
   //Api url
-  const API_URL = "https://dummyjson.com/products?limit=100";
+  const API_URL = "https://dummyjson.com/products";
 
   //Converting the USD to Rupees
   const USD_TO_INR = 93;
